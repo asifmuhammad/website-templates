@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Title, meta, Open Graph, favicon and structured data are written by
+       theme.js from site-config.js. Nothing to edit here. -->
+  <title>Loading…</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Config first, then the theme bootstrapper. Both are synchronous so the
+       page never paints with the wrong colours or typefaces. -->
+  <script src="site-config.js"></script>
+  <script src="assets/js/theme.js"></script>
+
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header, nav and the mobile panel are rendered here. -->
+  <div data-component="header"></div>
+
+  <main id="main">
+
+    <!-- Page title. -->
+    <section class="page-hero page-hero--plain" data-render="pageHero" aria-label="Introduction"></section>
+
+    <!-- Booking enquiry form beside the address, hours and socials. -->
+    <section class="band band--shell" data-render="contactForm"></section>
+
+    <!-- Map. -->
+    <section class="band band--warm" data-render="map"></section>
+
+  </main>
+
+  <div data-component="footer"></div>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+</body>
+</html>

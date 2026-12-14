@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%2314161a%27/%3E%3Crect x=%276%27 y=%279%27 width=%2720%27 height=%273%27 fill=%27%23fff%27/%3E%3Crect x=%276%27 y=%2715%27 width=%2714%27 height=%273%27 fill=%27%23fff%27 opacity=%27.6%27/%3E%3Crect x=%276%27 y=%2721%27 width=%2717%27 height=%273%27 fill=%27%23fff%27 opacity=%27.6%27/%3E%3C/svg%3E">
+<title>Website templates</title>
+<meta name="description" content="Configurable marketing-site templates. Each one is driven by a single config file.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #14161a;
+    --body: #4a5058;
+    --rule: #dcdcd6;
+    --rule-soft: #ebebe5;
+    --paper: #ffffff;
+    --mark: #1f5fd0;
+    --measure: 1140px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--body);
+    font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: var(--measure); margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+
+  a { color: var(--mark); }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 3px;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(2rem, 5vw, 3.5rem); }
+
+  h1 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.9rem, 8vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin: 0 0 1.5rem;
+    max-width: 16ch;
+  }
+
+  .masthead p {
+    margin: 0;
+    max-width: 58ch;
+    font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+    line-height: 1.65;
+  }
+
+  .masthead__note {
+    margin-top: 2.25rem !important;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.93rem;
+    max-width: 62ch !important;
+  }
+
+  /* ---------- the specimen list ---------- */
+
+  .specimens { border-top: 2px solid var(--ink); }
+
+  .specimen {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .specimen__shot {
+    display: block;
+    border: 1px solid var(--rule);
+    background: var(--rule-soft);
+    overflow: hidden;
+    align-self: start;
+  }
+  .specimen__shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: opacity 0.25s ease;
+  }
+  .specimen__shot:hover img { opacity: 0.88; }
+
+  .specimen h2 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0 0 0.2rem;
+  }
+
+  .specimen__kind {
+    font-size: 0.92rem;
+    color: var(--body);
+    margin: 0 0 1.4rem;
+  }
+
+  .specimen__desc { margin: 0 0 1.75rem; max-width: 46ch; }
+
+  /* A specimen sheet: the things that actually differ between templates. */
+  .facts { border-top: 1px solid var(--rule-soft); margin-bottom: 1.75rem; }
+  .facts > div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .facts dt { font-size: 0.82rem; color: var(--body); margin: 0; }
+  .facts dd { margin: 0; font-size: 0.9rem; color: var(--ink); }
+
+  .swatches { display: flex; gap: 0.4rem; }
+  .swatches span {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  }
+
+  .pages { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pages a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .pages a:hover { border-color: var(--ink); }
+  .pages a.is-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .pages a.is-primary:hover { background: #000; }
+
+  /* ---------- in progress ---------- */
+
+  .pending {
+    padding-block: clamp(2.5rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .pending h2 {
+    font-family: "Public Sans", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 1.25rem;
+  }
+  .pending ul { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+  .pending li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--rule-soft);
+    font-size: 0.95rem;
+  }
+  .pending li span:last-child { color: var(--body); font-size: 0.85rem; }
+
+  /* ---------- foot ---------- */
+
+  .foot {
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+    font-size: 0.88rem;
+  }
+  .foot p { margin: 0 0 0.6rem; max-width: 60ch; }
+
+  @media (min-width: 900px) {
+    .specimen {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="wrap masthead">
+  <h1>Marketing sites, built to be re&#8209;skinned</h1>
+  <p>
+    Each template below is a complete three-page site. All of the branding and
+    copy — colours, typefaces, photographs, prices, hours, contact details —
+    lives in one file, <code>site-config.js</code>. Changing that file changes
+    every page. No build step, no framework, no CMS.
+  </p>
+  <p class="masthead__note">
+    These are demonstrations. The businesses do not exist, and the reviews,
+    trading figures, addresses and phone numbers in them were written to fill
+    the layout. Replace all of it before a real site goes live.
+  </p>
+</header>
+
+<main class="wrap specimens">
+
+  <!-- 01 -->
+  <article class="specimen">
+    <a class="specimen__shot" href="01-lustre-nail-atelier/index.html">
+      <img src="assets/thumbs/lustre.jpg" width="1000" height="625"
+           alt="The Lustre Nail Atelier home page: a deep aubergine hero with an arch-shaped photograph.">
+    </a>
+
+    <div>
+      <h2>Lustre Nail Atelier</h2>
+      <p class="specimen__kind">Nail salon and lash studio</p>
+      <p class="specimen__desc">
+        A price list that reads like a treatment menu rather than a grid of
+        cards, with categories you can filter and deep-link to.
+      </p>
+
+      <dl class="facts">
+        <div>
+          <dt>Palette</dt>
+          <dd class="swatches">
+            <span style="background:#2B0F24" title="#2B0F24 aubergine"></span>
+            <span style="background:#F7EFEA" title="#F7EFEA blush porcelain"></span>
+            <span style="background:#E5AFA8" title="#E5AFA8 dusty rose"></span>
+            <span style="background:#C2A15F" title="#C2A15F gold leaf"></span>
+            <span style="background:#1E5B55" title="#1E5B55 malachite"></span>
+          </dd>
+        </div>
+        <div><dt>Typefaces</dt><dd>Bodoni Moda &amp; Jost</dd></div>
+        <div><dt>Pages</dt><dd>Home, Services &amp; pricing, Contact</dd></div>
+      </dl>
+
+      <nav class="pages" aria-label="Lustre Nail Atelier pages">
+        <a class="is-primary" href="01-lustre-nail-atelier/index.html">Home</a>
+        <a href="01-lustre-nail-atelier/services.html">Services</a>
+        <a href="01-lustre-nail-atelier/contact.html">Contact</a>
+      </nav>
+    </div>
+  </article>
+
+  <!-- 02 -->
+  <article class="specimen">
+    <a class="specimen__shot" href="02-serafina-style/index.html">
+      <img src="assets/thumbs/verdello.jpg" width="1000" height="625" loading="lazy"
+           alt="The Trattoria Verdello home page: a dining room photograph with the headline on a chalk card.">
+    </a>
+
+    <div>
+      <h2>Trattoria Verdello</h2>
+      <p class="specimen__kind">Italian restaurant with a garden</p>
+      <p class="specimen__desc">
+        A menu set the way a printed one is, with dotted leaders to the prices
+        and a dietary key. The course headings stay beside the list as you read
+        down it.
+      </p>
+
+      <dl class="facts">
+        <div>
+          <dt>Palette</dt>
+          <dd class="swatches">
+            <span style="background:#1F4A33" title="#1F4A33 basil"></span>
+            <span style="background:#FBF9F3" title="#FBF9F3 chalk"></span>
+            <span style="background:#E6A024" title="#E6A024 saffron"></span>
+            <span style="background:#C0392B" title="#C0392B tomato"></span>
+            <span style="background:#6E7F4F" title="#6E7F4F olive"></span>
+          </dd>
+        </div>
+        <div><dt>Typefaces</dt><dd>Fraunces &amp; Manrope</dd></div>
+        <div><dt>Pages</dt><dd>Home, Menu, Visit &amp; book</dd></div>
+      </dl>
+
+      <nav class="pages" aria-label="Trattoria Verdello pages">
+        <a class="is-primary" href="02-serafina-style/index.html">Home</a>
+        <a href="02-serafina-style/menu.html">Menu</a>
+        <a href="02-serafina-style/contact.html">Contact</a>
+      </nav>
+    </div>
+  </article>
+
+  <section class="pending">
+    <h2>Still being built</h2>
+    <ul>
+      <li><span>Indian restaurant — peacock teal and marigold, jali lattice</span><span>in progress</span></li>
+      <li><span>Nail bar — bright Miami, booking-first</span><span>queued</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>
+    Built with HTML5, CSS3, Bootstrap 5 for the grid, and vanilla JavaScript.
+    Every page meets WCAG AA for text contrast and works down to a 390&nbsp;px screen.
+  </p>
+  <p>
+    Each template folder contains a <code>README.md</code> explaining how to
+    customise it for a new client.
+  </p>
+</footer>
+
+</body>
+</html>
