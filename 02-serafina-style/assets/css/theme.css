@@ -571,8 +571,10 @@ a { color: inherit; }
 
 @media (min-width: 768px) {
   .demo-ribbon {
-    left: auto;
-    right: 1.25rem;
+    /* Bottom LEFT: some hosts (Netlify's free tier) pin their own badge to
+       the bottom right, and it covers the close button. */
+    right: auto;
+    left: 1.25rem;
     bottom: 1.25rem;
     max-width: 30rem;
   }
